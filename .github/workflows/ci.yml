@@ -1,0 +1,27 @@
+name: CI for Spring Boot Backend
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+        
+    - name: Build with Maven
+      run: ./mvnw -B package --file pom.xml
+      
+    # Note: GitHub Pages is only for static files (HTML, CSS, JS). 
+    # To deploy a Spring Boot backend, you must use a platform like Render, Railway, or Heroku.
