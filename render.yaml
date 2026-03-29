@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: demo-backend
+    runtime: docker
+    plan: free
+    region: ohio
+    envVars:
+      - key: PORT
+        value: 8080
